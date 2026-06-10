@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroMeet | Real-Time Comm</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- Setup / Join Screen -->
+  <div id="setup-screen" class="screen active">
+    <div class="setup-box">
+      <div class="logo"><i class="fas fa-video"></i> AeroMeet</div>
+      
+      <!-- Login Form -->
+      <div id="login-section">
+        <h2>Authentication</h2>
+        <form id="auth-form">
+          <input type="text" id="username" placeholder="Username" required>
+          <input type="password" id="password" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary w-100" id="auth-btn">Login</button>
+        </form>
+        <p class="switch-auth"><a href="#" id="switch-mode">Register instead</a></p>
+      </div>
+
+      <!-- Join Room Form (Shown after login) -->
+      <div id="join-section" style="display: none;">
+        <h2>Join Meeting</h2>
+        <p>Logged in as: <strong id="display-user"></strong></p>
+        <input type="text" id="room-id" placeholder="Enter Room ID (e.g. general)" required>
+        <button class="btn btn-primary w-100" id="join-btn">Join Room</button>
+        <button class="btn btn-secondary w-100 mt-2" id="logout-btn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Screen -->
+  <div id="app-screen" class="screen">
+    <header class="app-header">
+      <div class="logo"><i class="fas fa-video"></i> AeroMeet</div>
+      <div class="room-info">Room: <strong id="current-room"></strong></div>
+      <button class="btn btn-danger" id="leave-btn">Leave</button>
+    </header>
+
+    <div class="app-layout">
+      
+      <!-- Left Column: Video & Controls -->
+      <div class="main-content">
+        <!-- Video Grid -->
+        <div class="video-grid" id="video-grid">
+          <!-- Local Video -->
+          <div class="video-wrapper">
+            <video id="local-video" autoplay muted playsinline></video>
+            <span class="user-label">You (<span id="local-user-name"></span>)</span>
+          </div>
+          <!-- Remote Videos will be appended here -->
+        </div>
+
+        <!-- Media Controls -->
+        <div class="media-controls">
+          <button class="control-btn active" id="toggle-video" title="Toggle Video"><i class="fas fa-video"></i></button>
+          <button class="control-btn active" id="toggle-audio" title="Toggle Audio"><i class="fas fa-microphone"></i></button>
+          <button class="control-btn" id="toggle-screen" title="Share Screen"><i class="fas fa-desktop"></i></button>
+          <button class="control-btn" id="toggle-whiteboard" title="Whiteboard"><i class="fas fa-pen"></i></button>
+        </div>
+        
+        <!-- Whiteboard Overlay -->
+        <div id="whiteboard-container" class="whiteboard-hidden">
+          <div class="whiteboard-header">
+            <h3>Collaborative Whiteboard</h3>
+            <div>
+              <button id="wb-clear" class="btn btn-sm">Clear</button>
+              <button id="wb-close" class="btn btn-sm btn-danger"><i class="fas fa-times"></i></button>
+            </div>
+          </div>
+          <canvas id="whiteboard"></canvas>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sidebar (Files & Chat) -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3><i class="fas fa-users"></i> Participants</h3>
+        </div>
+        <ul id="participants-list" class="participants-list">
+          <!-- List injected via JS -->
+        </ul>
+
+        <div class="sidebar-header mt-3">
+          <h3><i class="fas fa-file-alt"></i> Shared Files</h3>
+        </div>
+        <div class="file-list" id="file-list">
+          <!-- Files injected via JS -->
+        </div>
+
+        <div class="file-upload">
+          <input type="file" id="file-input" style="display: none;">
+          <button class="btn btn-primary w-100" onclick="document.getElementById('file-input').click()"><i class="fas fa-upload"></i> Share File</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Webrtc Adapter -->
+  <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
